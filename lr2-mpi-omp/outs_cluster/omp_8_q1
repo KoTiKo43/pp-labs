@@ -1,0 +1,28 @@
+=== PARAMETERS ===
+K (number of vectors): 3
+N (vector size): 4200000
+Q (sum repetitions): 1
+Number of threads: 8
+Number of measures: 20
+Total elements K*N: 12600000
+
+=== SUMS VERIFICATION ===
+Sequential sum:50400000.00
+Critical sum: 50400000.00  [OK]
+Atomic sum: 50400000.00  [OK]
+Reduction sum: 50400000.00  [OK]
+
+=== AVERAGE TIME, seconds ===
+ts, time sequential: 0.0696681330
+tp, time parallel init: 0.0001130995
+tc, time critical: 5.0452685848
+ta, time atomic: 1.2057994743
+tr, time reduction: 0.0088932364
+
+=== SPEEDUP ===
+ac (critical, without init): 0.0138086074
+acp (critical, with init): 0.0138082978
+aa (atomic, without init): 0.0577775447
+aap (atomic, with init): 0.0577721259
+ar (reduction, without init): 7.8338334742
+arp (reduction, with init): 7.7354580290

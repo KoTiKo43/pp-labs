@@ -1,0 +1,25 @@
+=== PARAMETERS ===
+K (number of vectors): 3
+N (vector size): 4200000
+Q (sum repetitions): 1
+Number of processes: 2
+Number of measures: 20
+Total elements K*N: 12600000
+
+=== SUMS VERIFICATION ===
+Sequential sum: 50400000.00
+Point-to-point sum: 50400000.00  [OK]
+Reduce sum: 50400000.00  [OK]
+
+=== AVERAGE TIME, seconds ===
+ts, time sequential: 0.065255
+tB, time broadcast: 0.031447
+tpp, time point-to-point: 0.031895
+tR, time reduce: 0.032196
+
+=== Speedup ===
+aRB, (reduce, with broadcast): 1.025
+aR, (reduce, without broadcast): 2.027
+appB (point-to-point, with broadcast): 1.030
+app (point-to-point, without broadcast): 2.046
+

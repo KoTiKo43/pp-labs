@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PP_LR2_MPI/PP_LR2_MPI.vcxproj" Id="67fdcb0f-38ac-4942-a035-1df0f33bd271" />
+  <Project Path="PP_LR2_OMP/PP_LR2_OMP.vcxproj" Id="e48b5272-4834-4071-ad95-38367482a098" />
+</Solution>

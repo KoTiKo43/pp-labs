@@ -1,0 +1,27 @@
+=== PARAMETERS ===
+K (number of vectors): 3
+N (vector size): 4200000
+Q (sum repetitions): 1
+Number of threads: 2
+Number of measures: 20
+
+=== SUMS VERIFICATION ===
+Sequential sum:50400000.00
+Static sum: 50400000.00  [OK]
+Dynamic sum: 50400000.00  [OK]
+Guided sum: 50400000.00  [OK]
+
+=== AVERAGE TIME, seconds ===
+ts, time sequential: 0.1177779230
+tp, time parallel init: 0.0000754967
+tc, time static: 0.0634746561
+ta, time dynamic: 0.0690497752
+tr, time guided: 0.0588134998
+
+=== SPEEDUP ===
+a_st (static, without init): 1.8555110048
+a_stp (static, with init): 1.8533066836
+a_d (dynamic, without init): 1.7056959658
+a_dp (dynamic, with init): 1.7038330522
+a_g (guided, without init): 2.0025661354
+a_gp (guided, with init): 1.9999988116

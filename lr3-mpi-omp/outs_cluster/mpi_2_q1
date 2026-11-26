@@ -1,0 +1,27 @@
+=== PARAMETERS ===
+K (number of vectors): 3
+N_mul (multiple size): 4200000
+N_non (non-multiple size): 16069
+Q (sum repetitions): 1
+Number of processes: 2
+Number of measures: 20
+
+=== SUMS VERIFICATION ===
+Sequential control sum (multiple): 50400000.0
+Parallel control sum (multiple): 50400000.0 [OK]
+Sequential control sum (non-multiple): 192810.0
+Parallel control sum (non-multiple): 192810.0 [OK]
+
+=== AVERAGE TIME, seconds ===
+t_Smul, time sequential (multiple size): 0.101024
+t_Snon, time sequential (non-multiple size): 0.000408
+t_Sc, time scatter: 0.024704
+t_ScV, time scatterv: 0.000144
+t_mul, time parallel (multiple size): 0.059007
+t_non, time parallel (non-multiple size): 0.000258
+
+=== SPEEDUP ===
+a_mul (multiple, without scatter): 1.7121
+a_mulSc (multiple, with scatter): 1.2068
+a_non (non-multiple, without scatterv): 1.5844
+a_nonScV (non-multiple, with scatterv): 1.0176
