@@ -1,0 +1,67 @@
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2016 NVIDIA Corporation
+Built on Tue_Jan_10_13:22:03_CST_2017
+Cuda compilation tools, release 8.0, V8.0.61
+Sat Dec  5 11:16:24 2026       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 390.116                Driver Version: 390.116                   |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  Tesla M2070         On   | 00000000:1B:00.0 Off |                    0 |
+| N/A   N/A   P12    N/A /  N/A |      1MiB /  5301MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+|   1  Tesla M2070         On   | 00000000:1C:00.0 Off |                    0 |
+| N/A   N/A   P12    N/A /  N/A |    105MiB /  5301MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+nvcc -g -G -O0 PP_LR5.cu -o LR5 -lcublas -lcurand
+nvcc warning : The 'compute_20', 'sm_20', and 'sm_21' architectures are deprecated, and may be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+=== Variant ===
+type = float, N = 512, MEASURES = 20
+fill = random [0,1): host LCG / device CURAND
+layout = column-major (CUBLAS, IDX2C)
+=== Verification ===
+serial checksum   = 33508966.331
+CUBLAS checksum   = 33508966.331 [OK]
+max |serial - CUBLAS| = 4.578e-05 (tolerance 5.1e-02)
+=== Average times over 20 runs ===
+tMh     = 0.002192914 s (matrix generation, host)
+tMd     = 0.000067725 s (matrix generation, device)
+ts      = 0.935223830 s (serial algorithm)
+ttrdev  = 0.000795829 s (transfer A, B: host -> device)
+tcu     = 0.000600122 s (CUBLAS multiplication)
+ttrhost = 0.000469482 s (transfer C: device -> host)
+=== Speedup ===
+acu   = ts / tcu                            = 1558.390535
+aMgen = tMh / tMd                           = 32.379786
+aMhcu = ts / (tMh + ttrdev + tcu + ttrhost) = 230.444502
+aMdcu = ts / (tMd + tcu + ttrhost)          = 822.298882
+=== Variant ===
+type = float, N = 1024, MEASURES = 20
+fill = random [0,1): host LCG / device CURAND
+layout = column-major (CUBLAS, IDX2C)
+=== Verification ===
+serial checksum   = 268413676.209
+CUBLAS checksum   = 268413676.204 [OK]
+max |serial - CUBLAS| = 9.155e-05 (tolerance 1.0e-01)
+=== Average times over 20 runs ===
+tMh     = 0.008586979 s (matrix generation, host)
+tMd     = 0.000184446 s (matrix generation, device)
+ts      = 6.953321052 s (serial algorithm)
+ttrdev  = 0.001772761 s (transfer A, B: host -> device)
+tcu     = 0.003540362 s (CUBLAS multiplication)
+ttrhost = 0.001312685 s (transfer C: device -> host)
+=== Speedup ===
+acu   = ts / tcu                            = 1964.014371
+aMgen = tMh / tMd                           = 46.555416
+aMhcu = ts / (tMh + ttrdev + tcu + ttrhost) = 457.070826
+aMdcu = ts / (tMd + tcu + ttrhost)          = 1380.313787
+slurmstepd: error: *** JOB 359834 ON n243 CANCELLED AT 2026-12-05T11:41:27 ***

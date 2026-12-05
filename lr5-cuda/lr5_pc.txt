@@ -1,0 +1,63 @@
+PS C:\Users\akimn\source\repos\PP_LR5_CUDA> x64/Release/PP_LR5_CUDA.exe 512 -> lr5_512.txt
+=== Variant ===
+type = float, N = 512, MEASURES = 20
+fill = random [0,1): host LCG / device CURAND
+layout = column-major (CUBLAS, IDX2C)
+=== Verification ===
+serial checksum   = 33478329.147
+CUBLAS checksum   = 33478329.153 [OK]
+max |serial - CUBLAS| = 1.984e-04 (tolerance 5.1e-02)
+=== Average times over 20 runs ===
+tMh     = 0.000540875 s (matrix generation, host)
+tMd     = 0.000062818 s (matrix generation, device)
+ts      = 0.194436900 s (serial algorithm)
+ttrdev  = 0.000214160 s (transfer A, B: host -> device)
+tcu     = 0.000166755 s (CUBLAS multiplication)
+ttrhost = 0.000197975 s (transfer C: device -> host)
+=== Speedup ===
+acu   = ts / tcu                            = 1166.002024
+aMgen = tMh / tMd                           = 8.610246
+aMhcu = ts / (tMh + ttrdev + tcu + ttrhost) = 173.640777
+aMdcu = ts / (tMd + tcu + ttrhost)          = 454.772297
+PS C:\Users\akimn\source\repos\PP_LR5_CUDA> x64/Release/PP_LR5_CUDA.exe 1024 -> lr5_1024.txt
+=== Variant ===
+type = float, N = 1024, MEASURES = 20
+fill = random [0,1): host LCG / device CURAND
+layout = column-major (CUBLAS, IDX2C)
+=== Verification ===
+serial checksum   = 268548959.319
+CUBLAS checksum   = 268548959.314 [OK]
+max |serial - CUBLAS| = 9.155e-05 (tolerance 1.0e-01)
+=== Average times over 20 runs ===
+tMh     = 0.002169940 s (matrix generation, host)
+tMd     = 0.001168720 s (matrix generation, device)
+ts      = 4.406240385 s (serial algorithm)
+ttrdev  = 0.003883435 s (transfer A, B: host -> device)
+tcu     = 0.005770498 s (CUBLAS multiplication)
+ttrhost = 0.002731375 s (transfer C: device -> host)
+=== Speedup ===
+acu   = ts / tcu                            = 763.580673
+aMgen = tMh / tMd                           = 1.856681
+aMhcu = ts / (tMh + ttrdev + tcu + ttrhost) = 302.725211
+aMdcu = ts / (tMd + tcu + ttrhost)          = 455.632927
+PS C:\Users\akimn\source\repos\PP_LR5_CUDA> x64/Release/PP_LR5_CUDA.exe 4096 -> lr5_4096.txt
+=== Variant ===
+type = float, N = 4096, MEASURES = 20
+fill = random [0,1): host LCG / device CURAND
+layout = column-major (CUBLAS, IDX2C)
+=== Verification ===
+serial checksum   = 17167956313.812
+CUBLAS checksum   = 17167956377.165 [OK]
+max |serial - CUBLAS| = 5.127e-03 (tolerance 4.1e-01)
+=== Average times over 20 runs ===
+tMh     = 0.034961200 s (matrix generation, host)
+tMd     = 0.001011131 s (matrix generation, device)
+ts      = 398.445573430 s (serial algorithm)
+ttrdev  = 0.018053570 s (transfer A, B: host -> device)
+tcu     = 0.197974751 s (CUBLAS multiplication)
+ttrhost = 0.022580040 s (transfer C: device -> host)
+=== Speedup ===
+acu   = ts / tcu                            = 2012.608025
+aMgen = tMh / tMd                           = 34.576324
+aMhcu = ts / (tMh + ttrdev + tcu + ttrhost) = 1456.468956
+aMdcu = ts / (tMd + tcu + ttrhost)          = 1798.316134
